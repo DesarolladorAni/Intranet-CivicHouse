@@ -7,302 +7,87 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root {
-            --navy: #0A2540;
-            --green: #00C896;
-            --bg-body: #f4f7f9;
-            --white: #ffffff;
-            --text-dark: #1e293b;
-            --text-light: #64748b;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-body);
-            color: var(--text-dark);
-        }
-
-        /* Navbar */
-        .navbar {
-            background-color: var(--navy);
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: white;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 700;
-            font-size: 1.2rem;
-            letter-spacing: 1px;
-        }
-
+        :root { --navy: #0A2540; --green: #00C896; --bg-body: #f4f7f9; --white: #ffffff; --text-dark: #1e293b; --text-light: #64748b; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-dark); }
+        .navbar { background-color: var(--navy); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; color: white; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; letter-spacing: 1px; }
         .logo i { color: var(--green); }
-
-        /* Perfil de Usuario */
-        .user-hero {
-            background-color: var(--white);
-            padding: 2rem 5%;
-            border-bottom: 1px solid #e2e8f0;
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-        }
-
-        .avatar-large {
-            width: 80px;
-            height: 80px;
-            border-radius: 20px;
-            background-color: var(--green);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--navy);
-        }
-
-        .user-info h1 {
-            font-size: 1.5rem;
-            margin-bottom: 5px;
-        }
-
-        .user-details {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .detail-item {
-            font-size: 0.85rem;
-            color: var(--text-light);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .detail-item strong { color: var(--navy); }
-
-        /* Contenedor Principal */
-        .container {
-            max-width: 1200px;
-            margin: 2rem auto;
-            padding: 0 20px;
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 2rem;
-        }
-
-        @media (max-width: 900px) {
-            .container { grid-template-columns: 1fr; }
-        }
-
-        .section-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            color: var(--navy);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        /* Repositorio de Documentos */
-        .doc-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1rem;
-        }
-
-        .doc-card {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
-            transition: all 0.3s;
-            text-decoration: none;
-            color: inherit;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .doc-card:hover {
-            border-color: var(--green);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-        }
-
-        .doc-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 8px;
-            background-color: #f1f5f9;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            color: var(--navy);
-        }
-
-        .doc-card h3 { font-size: 0.95rem; font-weight: 600; }
-        .doc-card p { font-size: 0.8rem; color: var(--text-light); }
-
-        /* Sección Capacitación / Cursos */
-        .course-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .course-item {
-            background: white;
-            padding: 1rem;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            border-left: 4px solid var(--green);
-        }
-
-        .course-item i { color: var(--navy); font-size: 1.2rem; }
-        .course-item div h4 { font-size: 0.9rem; }
-        .course-item div p { font-size: 0.75rem; color: var(--text-light); }
-
-        /* Sidebar / Novedades */
-        .sidebar-box {
-            background: var(--navy);
-            color: white;
-            padding: 1.5rem;
-            border-radius: 16px;
-            margin-bottom: 1.5rem;
-        }
-
-        .sidebar-box h3 { font-size: 1rem; margin-bottom: 1rem; color: var(--green); }
-        .announcement {
-            font-size: 0.85rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            margin-bottom: 1rem;
-        }
-
-        .announcement:last-child { border: none; margin: 0; }
-
+        .user-hero { background-color: var(--white); padding: 2rem 5%; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; gap: 2rem; }
+        .avatar-large { width: 80px; height: 80px; border-radius: 20px; background-color: var(--green); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; color: var(--navy); }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 20px; display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; }
+        .section-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--navy); display: flex; align-items: center; gap: 10px; }
+        .doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+        .doc-card { background: white; padding: 1.5rem; border-radius: 12px; border: 1px solid #e2e8f0; transition: all 0.3s; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 12px; }
+        .doc-card:hover { border-color: var(--green); transform: translateY(-3px); }
+        .doc-icon { width: 40px; height: 40px; border-radius: 8px; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--navy); }
+        .course-item { background: white; padding: 1rem; border-radius: 12px; margin-bottom: 1rem; display: flex; align-items: center; gap: 15px; border-left: 4px solid var(--green); }
+        .sidebar-box { background: var(--navy); color: white; padding: 1.5rem; border-radius: 16px; margin-bottom: 1.5rem; }
+        footer { text-align: center; padding: 3rem; color: var(--text-light); font-size: 0.9rem; }
+        .social-icons i { margin: 0 10px; font-size: 1.5rem; color: var(--navy); }
     </style>
 </head>
 <body>
-
-    <nav class="navbar">
-        <div class="logo">
-            <i class="fa-solid fa-house-chimney-user"></i>
-            CIVIC HOUSE HUB
-        </div>
-        <div style="font-size: 0.8rem; opacity: 0.8;">Año Fiscal 2026</div>
-    </nav>
-
+    <nav class="navbar"><div class="logo"><i class="fa-solid fa-house-chimney-user"></i> CIVIC HOUSE HUB</div></nav>
     <header class="user-hero">
         <div class="avatar-large">JG</div>
-        <div class="user-info">
-            <h1>¡Hola, Juan García!</h1>
-            <div class="user-details">
-                <div class="detail-item"><i class="fa-solid fa-briefcase"></i> <strong>Puesto:</strong> Operaciones</div>
-                <div class="detail-item"><i class="fa-solid fa-calendar-check"></i> <strong>Ingreso:</strong> Mayo 2024</div>
-                <div class="detail-item"><i class="fa-solid fa-location-dot"></i> <strong>Región:</strong> LATAM Hub</div>
-            </div>
-        </div>
+        <div><h1>¡Hola, Juan García!</h1><p>Operaciones | LATAM Hub</p></div>
     </header>
 
     <div class="container">
-        
         <section>
             <h2 class="section-title"><i class="fa-solid fa-folder-tree"></i> Gestión Documental y Repositorio</h2>
             <div class="doc-grid">
-                
                 <a href="#" class="doc-card">
                     <div class="doc-icon"><i class="fa-solid fa-file-shield"></i></div>
                     <h3>Manual de Políticas Internas</h3>
-                    <p>Normativas, ética profesional y protocolos de cumplimiento.</p>
+                    <p>Normativas, ética profesional y protocolos de <i>compliance</i>.</p>
                 </a>
-
                 <a href="#" class="doc-card">
                     <div class="doc-icon"><i class="fa-solid fa-box-archive"></i></div>
                     <h3>Repositorio Central</h3>
                     <p>Acceso a carpetas compartidas y archivos históricos de la organización.</p>
                 </a>
-
                 <a href="#" class="doc-card">
-                    <div class="doc-icon"><i class="fa-solid fa-book"></i></div>
-                    <h3>Manuales Generales</h3>
-                    <p>Guías de uso de herramientas y procesos operativos estándar (SOP).</p>
+                    <div class="doc-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <h3>Mapa del Ecosistema</h3>
+                    <p>Visualizá cómo colaboran todas las marcas bajo <i>Res Non Verba</i>.</p>
                 </a>
-
                 <a href="#" class="doc-card">
-                    <div class="doc-icon"><i class="fa-solid fa-id-card"></i></div>
-                    <h3>Identidad Visual</h3>
-                    <p>Logos, tipografías y manual de marca para comunicación externa.</p>
+                    <div class="doc-icon"><i class="fa-solid fa-fingerprint"></i></div>
+                    <h3>Identidad Organizacional</h3>
+                    <p>Conectate con nuestro ADN y la misión de cada marca del grupo.</p>
                 </a>
-
             </div>
 
             <h2 class="section-title" style="margin-top: 3rem;"><i class="fa-solid fa-graduation-cap"></i> Mi Capacitación Obligatoria</h2>
-            <div class="course-list">
-                <div class="course-item">
-                    <i class="fa-solid fa-rocket"></i>
-                    <div>
-                        <h4>Onboarding Operativo</h4>
-                        <p>Estado: En curso (85%)</p>
-                    </div>
-                </div>
-                <div class="course-item">
-                    <i class="fa-solid fa-users-gear"></i>
-                    <div>
-                        <h4>Cultura Organizacional</h4>
-                        <p>Estado: Pendiente</p>
-                    </div>
-                </div>
-                <div class="course-item">
-                    <i class="fa-solid fa-fingerprint"></i>
-                    <div>
-                        <h4>Identidad Organizacional</h4>
-                        <p>Estado: Pendiente</p>
-                    </div>
-                </div>
+            <div class="course-item">
+                <i class="fa-solid fa-rocket"></i>
+                <div><h4>Onboarding Operativo</h4><p>Configuración y primeros pasos.</p></div>
+            </div>
+            <div class="course-item">
+                <i class="fa-solid fa-users"></i>
+                <div><h4>Cultura Organizacional</h4><p>Nuestros valores y forma de trabajo.</p></div>
+            </div>
+            <div class="course-item">
+                <i class="fa-solid fa-fingerprint"></i>
+                <div><h4>Identidad Organizacional</h4><p>Cruces de marcas y ecosistema <i>Res Non Verba</i>.</p></div>
             </div>
         </section>
 
         <aside>
             <div class="sidebar-box">
                 <h3>Novedades Hub</h3>
-                <div class="announcement">
-                    <strong>📢 Nueva Política de Trabajo</strong>
-                    <p>Se actualizó el manual de trabajo remoto para el segundo semestre.</p>
-                </div>
-                <div class="announcement">
-                    <strong>📅 Reunión General</strong>
-                    <p>Próximo viernes: Cierre de metas del Q2.</p>
-                </div>
-            </div>
-
-            <div class="sidebar-box" style="background: var(--green); color: var(--navy);">
-                <h3>Acceso Rápido</h3>
-                <p style="font-size: 0.85rem; margin-bottom: 10px;">• Solicitar vacaciones</p>
-                <p style="font-size: 0.85rem; margin-bottom: 10px;">• Reporte de gastos</p>
-                <p style="font-size: 0.85rem;">• Directorio de equipo</p>
+                <p>Nueva Política de Trabajo: Actualización del manual de trabajo remoto.</p>
             </div>
         </aside>
-
     </div>
 
+    <footer>
+        <div class="social-icons">
+            <i class="fab fa-instagram"></i><i class="fab fa-linkedin"></i><i class="fab fa-twitter"></i><i class="fab fa-facebook"></i><i class="fab fa-youtube"></i>
+        </div>
+        <p>© 2026 Civic House - Res Non Verba Asociación Civil. Todos los derechos reservados.</p>
+    </footer>
 </body>
 </html>
